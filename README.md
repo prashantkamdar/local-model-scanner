@@ -3,6 +3,8 @@
 A desktop application and CLI for browsing and inspecting local AI models —
 GGUF, safetensors, MLX, ComfyUI layouts, and Hugging Face hub caches.
 
+![Local Model Scanner](docs/screenshot.png)
+
 ## Features
 
 - **Grouped models** — sharded files (`-00001-of-00007`, `model-00001-of-00012`)
