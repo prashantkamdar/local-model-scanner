@@ -791,6 +791,7 @@ def extract_model_info(file_path: Path) -> Dict[str, Any]:
     if file_path.suffix.lower() in {".safetensors", ".bin", ".ckpt", ".pth", ".pt"}:
         parts = {part.lower() for part in file_path.parts}
         is_mlx = "mlx" in parts or "mlx" in file_path.parent.name.lower()
+        role = directory_role(file_path)
         configs, config_details = read_weight_config(file_path)
         if configs:
             info["configs"] = configs
@@ -811,11 +812,18 @@ def extract_model_info(file_path: Path) -> Dict[str, Any]:
             info["category"] = details["config_category"]
             info["category_source"] = "config model_type"
             info["type"] = info["category"] if not details.get("architectures") else f"{info['category']} - {details['model_type']}"
+        elif role == "Text Encoder" and details.get("structure_category") == "LLM":
+            # Full decoder models (with lm_head) stored in a text_encoders/
+            # folder are used as prompt encoders, not chat models. The
+            # folder's purpose wins over the generic lm_head heuristic.
+            info["category"] = "Text Encoder"
+            info["category_source"] = "directory layout"
+            info["type"] = "Text Encoder"
         elif details.get("structure_category"):
             info["category"] = details["structure_category"]
             info["category_source"] = "tensor structure"
             info["type"] = info["category"] if not details.get("architecture") else f"{info['category']} - {details['architecture']}"
-        elif (role := directory_role(file_path)):
+        elif role:
             info["category"] = role
             info["category_source"] = "directory layout"
             info["type"] = role
