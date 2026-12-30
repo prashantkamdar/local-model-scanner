@@ -31,7 +31,7 @@ GGUF, safetensors, MLX, ComfyUI layouts, and Hugging Face hub caches.
 Python 3.10+ is required.
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/prashantkamdar/local-model-scanner.git
 cd local-model-scanner
 python3 -m venv .venv
 source .venv/bin/activate
